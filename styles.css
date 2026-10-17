@@ -4043,12 +4043,11 @@ a.info-card-row:hover .info-card-arrow {
     height: 60px;
     width: auto;
     object-fit: contain;
-    filter: brightness(0) invert(1);
     transition: all 0.3s ease;
 }
 
 .footer-logo-img:hover {
-    filter: brightness(0) invert(1) drop-shadow(0 4px 12px rgba(255, 255, 255, 0.3));
+    filter: drop-shadow(0 4px 12px rgba(230, 176, 48, 0.4));
 }
 
 .footer-logo-icon {

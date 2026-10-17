@@ -55,20 +55,18 @@
 
 ## 🎨 Brand Identity (CI)
 
-### Logo & Brand Name
-- **Brand Name:** `DR.DEN`
-- **Subtitle:** `AESTHETIC CLINIC` (English) / `คลินิกหมอเด่น` (Thai)
-- **Logo Icon:** ดาวสีขาวในกล่องสี่เหลี่ยมมุมมนพื้นทอง
-- **Logo Structure:**
-  ```html
-  <div class="logo-icon">
-      <i class="fas fa-star"></i>
-  </div>
-  <div class="logo-text">
-      <h1>DR.<span>DEN</span></h1>
-      <p class="logo-subtitle">Aesthetic Clinic</p>
-  </div>
-  ```
+### Logo
+ไฟล์โลโก้อยู่ที่ `assets/images/Logo/` (WebP, 844×270, พื้นโปร่งใส)
+
+| ไฟล์ | การใช้งาน |
+|------|-----------|
+| `logo-gold.webp` | **โลโก้หลัก** — ใช้เป็นค่าเริ่มต้นทุกที่ (header, footer, admin) |
+| `logo-black.webp` | สำรอง — ใช้บนพื้นสีอ่อน/ทอง ที่โลโก้ทองมี contrast ไม่พอ |
+| `logo-white.webp` | สำรอง — ใช้บนพื้นภาพ/สีเข้มที่โลโก้ทองมองเห็นไม่ชัด |
+
+```html
+<img src="/assets/images/Logo/logo-gold.webp" alt="Paragon Clinic" class="logo-img" width="844" height="270">
+```
 
 ---
 
@@ -494,7 +492,7 @@ background: linear-gradient(135deg,
 เมื่อสร้างหน้าใหม่ ตรวจสอบว่า:
 
 - [ ] ใช้สีทอง (#ffd700) เป็นสีหลัก
-- [ ] Logo ใช้ DR.DEN พร้อมไอคอนดาว
+- [ ] Logo ใช้ `logo-gold.webp` (สลับเป็นขาว/ดำเฉพาะเมื่อ contrast ไม่พอ)
 - [ ] ตัวเลข stats ใช้สีทอง (#ffd700) + text-shadow
 - [ ] Label ใช้สีดำเข้ม (#1a1a1a)
 - [ ] Buttons ใช้ gradient-primary
