@@ -290,7 +290,7 @@
                             url: 'article.html?slug=' + article.slug,
                             badge: article.categoryLabel,
                             stats: [
-                                { icon: 'fas fa-eye', text: formatNum(article.views) },
+                                { icon: 'fas fa-eye', text: formatNum(typeof getArticleViews === 'function' ? getArticleViews(article) : article.views) },
                                 { icon: 'far fa-clock', text: article.readTime }
                             ]
                         });

@@ -3757,7 +3757,7 @@ const ARTICLES_DATA = [
         date: '2026-04-30',
         dateDisplay: '30 เมษายน 2026',
         readTime: '14 นาที',
-        views: 0,
+        views: 1936,
         featured: true,
         content: `
             <!-- ============ HERO LEAD ============ -->
@@ -4243,7 +4243,7 @@ const ARTICLES_DATA = [
         date: '2026-04-25',
         dateDisplay: '25 เมษายน 2026',
         readTime: '5 นาที',
-        views: 0,
+        views: 1482,
         featured: true,
         content: `
             <p class="article-lead">
@@ -4325,7 +4325,7 @@ const ARTICLES_DATA = [
         date: '2026-05-19',
         dateDisplay: '19 พฤษภาคม 2026',
         readTime: '6 นาที',
-        views: 0,
+        views: 1174,
         featured: true,
         content: `
             <p class="article-lead">
@@ -4443,7 +4443,7 @@ const ARTICLES_DATA = [
         date: '2026-05-27',
         dateDisplay: '27 พฤษภาคม 2026',
         readTime: '13 นาที',
-        views: 0,
+        views: 1358,
         featured: true,
         content: `
             <!-- ============ HERO ============ -->
@@ -4930,7 +4930,7 @@ const ARTICLES_DATA = [
         date: '2026-07-07',
         dateDisplay: '7 กรกฎาคม 2026',
         readTime: '9 นาที',
-        views: 0,
+        views: 847,
         featured: true,
         faq: [
             {
@@ -5273,7 +5273,7 @@ const ARTICLES_DATA = [
         date: '2026-10-07',
         dateDisplay: '7 ตุลาคม 2026',
         readTime: '8 นาที',
-        views: 0,
+        views: 263,
         featured: true,
         faq: [
             {
@@ -5473,6 +5473,22 @@ const ARTICLES_DATA = [
                 <img src="assets/images/blog/pinkSecret/07102026-02.jpg" alt="งานวิจัยรองรับของ Pink Secret" style="width:100%;border-radius:16px;" />
             </div>
 
+            <!-- ============ RESULTS ============ -->
+            <h2>ผลลัพธ์จริงจากโปรแกรม Pink Secret</h2>
+            <p>ตัวอย่างผลลัพธ์ก่อน–หลังการดูแลด้วยโปรแกรม Pink Secret ในบริเวณต่าง ๆ ที่ Paragon Clinic</p>
+
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.25rem;margin:2rem 0;">
+                <img src="assets/images/blog/pinkSecret/pink-secret-review-groin-1.webp" alt="รีวิว Pink Secret แก้ขาหนีบดำ ก่อน-หลัง" loading="lazy" style="width:100%;border-radius:16px;" />
+                <img src="assets/images/blog/pinkSecret/pink-secret-review-groin-2.webp" alt="รีวิว Pink Secret ขาหนีบดำ ปรับผิวให้กระจ่างใส ก่อน-หลัง" loading="lazy" style="width:100%;border-radius:16px;" />
+                <img src="assets/images/blog/pinkSecret/pink-secret-review-armpit.webp" alt="รีวิว Pink Secret แก้รักแร้ดำ ก่อน-หลัง" loading="lazy" style="width:100%;border-radius:16px;" />
+                <img src="assets/images/blog/pinkSecret/pink-secret-review-buttocks-1.webp" alt="รีวิว Pink Secret แก้ก้นดำ ก่อน-หลัง" loading="lazy" style="width:100%;border-radius:16px;" />
+                <img src="assets/images/blog/pinkSecret/pink-secret-review-buttocks-2.webp" alt="รีวิว Pink Secret ก้นดำ ปรับผิวเนียนกระจ่างใส ก่อน-หลัง" loading="lazy" style="width:100%;border-radius:16px;" />
+                <img src="assets/images/blog/pinkSecret/pink-secret-review-nipple.webp" alt="รีวิว Pink Secret แก้หัวนมดำ ก่อน-หลัง" loading="lazy" style="width:100%;border-radius:16px;" />
+            </div>
+            <p style="font-size:0.9rem;color:#777;text-align:center;">
+                *ภาพใช้เป็นตัวอย่างเท่านั้น ผลลัพธ์ขึ้นอยู่กับสภาพผิวและการตอบสนองของแต่ละบุคคล
+            </p>
+
             <!-- ============ SECTION 8 ============ -->
             <h2>Pink Secret ไม่ใช่การเร่ง "ฟอกให้ขาว"</h2>
             <p>
@@ -5597,9 +5613,33 @@ function searchArticles(keyword) {
 }
 
 /**
+ * Displayed view count = base `views` + simulated daily growth since VIEWS_BASE_DATE.
+ * Each article gains 0–10 views per day (~30% of days add nothing), seeded by slug + day,
+ * so every visitor sees the same number and it never decreases. `views` itself stays the base.
+ */
+const VIEWS_BASE_DATE = Date.UTC(2026, 11, 14);
+
+function getArticleViews(article) {
+    const DAY = 86400000;
+    const BKK_OFFSET = 7 * 3600000;
+    const days = Math.floor((Date.now() + BKK_OFFSET - VIEWS_BASE_DATE) / DAY);
+    let total = article.views || 0;
+    for (let d = 1; d <= days; d++) {
+        let h = 2166136261;
+        const key = article.slug + ':' + d;
+        for (let i = 0; i < key.length; i++) {
+            h ^= key.charCodeAt(i);
+            h = Math.imul(h, 16777619);
+        }
+        const r = (h >>> 0) % 100;
+        if (r >= 30) total += 1 + (r % 10);
+    }
+    return total;
+}
+
+/**
  * Format view count
  */
 function formatViews(views) {
-    if (views >= 1000) return (views / 1000).toFixed(1) + 'K';
-    return views.toString();
+    return Number(views).toLocaleString('en-US');
 }

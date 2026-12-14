@@ -262,7 +262,7 @@
         document.getElementById('articleTitle').textContent = article.title;
         document.getElementById('articleDate').textContent = article.dateDisplay;
         document.getElementById('articleReadTime').textContent = article.readTime;
-        document.getElementById('articleViews').textContent = formatViews(article.views);
+        document.getElementById('articleViews').textContent = formatViews(getArticleViews(article));
         document.getElementById('articleAuthor').textContent = article.author;
 
         // Featured image

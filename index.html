@@ -106,7 +106,7 @@
                 <div class="hero-text">
                     <span class="hero-badge">
                         <i class="fas fa-certificate"></i>
-                        ประสบการณ์กว่า 9 ปี
+                        ประสบการณ์กว่า 18 ปี
                     </span>
                     <h1 class="hero-title">
                         โดดเด่นด้วย<br>
@@ -130,7 +130,7 @@
                     </div>
                     <div class="hero-stats">
                         <div class="stat-item">
-                            <h3>9<span class="stat-plus">+</span></h3>
+                            <h3>18<span class="stat-plus">+</span></h3>
                             <p>ปีประสบการณ์</p>
                         </div>
                         <div class="stat-item stat-highlight">
@@ -1130,7 +1130,8 @@
 
         grid.innerHTML = latest.map(a => {
             const isNew = isRecent(a.date, 14);
-            const isHot = a.views >= 5000;
+            const views = getArticleViews(a);
+            const isHot = views >= 5000;
             let badge = '';
             if (isNew) badge = '<span class="article-badge new">ใหม่</span>';
             else if (isHot) badge = '<span class="article-badge hot">ยอดนิยม</span>';
@@ -1151,7 +1152,7 @@
                             <p>${a.excerpt}</p>
                             <div class="article-footer">
                                 <div class="article-stats">
-                                    <span><i class="fas fa-eye"></i> ${formatViews(a.views)}</span>
+                                    <span><i class="fas fa-eye"></i> ${formatViews(views)}</span>
                                     <span><i class="far fa-clock"></i> ${a.readTime}</span>
                                 </div>
                                 <span class="article-link">อ่านต่อ <i class="fas fa-arrow-right"></i></span>

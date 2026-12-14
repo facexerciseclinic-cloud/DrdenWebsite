@@ -57,7 +57,8 @@ document.addEventListener('DOMContentLoaded', function() {
 
     function renderArticleCard(article) {
         const isNew = isRecentArticle(article.date, 14);
-        const isHot = article.views >= 5000;
+        const views = getArticleViews(article);
+        const isHot = views >= 5000;
         
         let badgeHTML = '';
         if (isNew) badgeHTML = '<span class="article-badge new">ใหม่</span>';
@@ -79,7 +80,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         <p>${article.excerpt}</p>
                         <div class="article-footer">
                             <div class="article-stats">
-                                <span><i class="fas fa-eye"></i> ${formatViews(article.views)}</span>
+                                <span><i class="fas fa-eye"></i> ${formatViews(views)}</span>
                                 <span><i class="far fa-clock"></i> ${article.readTime}</span>
                             </div>
                             <span class="article-link">อ่านต่อ <i class="fas fa-arrow-right"></i></span>
