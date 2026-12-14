@@ -20,7 +20,7 @@ const ARTICLES_DATA = [
         date: '2026-02-20',
         dateDisplay: '20 กุมภาพันธ์ 2026',
         readTime: '12 นาที',
-        views: 4800,
+        views: 4837,
         featured: true,
         content: `
             <!-- ============ HERO LEAD ============ -->
@@ -310,7 +310,7 @@ const ARTICLES_DATA = [
         date: '2026-02-23',
         dateDisplay: '23 กุมภาพันธ์ 2026',
         readTime: '15 นาที',
-        views: 1200,
+        views: 1263,
         featured: false,
         content: `
             <!-- ============ HERO LEAD ============ -->
@@ -688,7 +688,7 @@ const ARTICLES_DATA = [
         date: '2026-02-25',
         dateDisplay: '25 กุมภาพันธ์ 2026',
         readTime: '15 นาที',
-        views: 3120,
+        views: 3148,
         tags: ['ฟิลเลอร์', 'Filler', 'Hyaluronic Acid', 'เติมเต็ม', 'ร่องแก้ม', 'ใต้ตา', 'คาง', 'ปาก', 'Juvederm', 'Restylane'],
         featured: false,
         content: `
@@ -1190,7 +1190,7 @@ const ARTICLES_DATA = [
         date: '2026-02-23',
         dateDisplay: '23 กุมภาพันธ์ 2026',
         readTime: '18 นาที',
-        views: 2840,
+        views: 2879,
         featured: false,
         tags: ['Juvelook', 'จูวีลุค', 'Hybrid Biostimulator', 'PDLLA', 'Skin Booster', 'กระตุ้นคอลลาเจน', 'รูขุมขน', 'หลุมสิว', 'ฟื้นฟูผิว', 'ใต้ตา'],
         content: `
@@ -1745,7 +1745,7 @@ const ARTICLES_DATA = [
         date: '2026-02-23',
         dateDisplay: '23 กุมภาพันธ์ 2026',
         readTime: '20 นาที',
-        views: 5240,
+        views: 5216,
         featured: false,
         tags: ['สิว', 'Acne', 'รักษาสิว', 'สิวอักเสบ', 'สิวอุดตัน', 'Retinoid', 'Salicylic Acid', 'Benzoyl Peroxide', 'สกินแคร์', 'หลุมสิว'],
         content: `
@@ -2231,7 +2231,7 @@ const ARTICLES_DATA = [
         date: '2026-03-05',
         dateDisplay: '5 มีนาคม 2026',
         readTime: '18 นาที',
-        views: 4820,
+        views: 4794,
         featured: false,
         tags: ['Ultherapy', 'อัลเทอร่า', 'ยกกระชับหน้า', 'MFU-V', 'HIFU', 'SMAS', 'คอลลาเจน', 'V-Shape', 'ลดเหนียง', 'คลื่นเสียงอัลตราซาวด์'],
         content: `
@@ -2752,7 +2752,7 @@ const ARTICLES_DATA = [
         date: '2026-03-12',
         dateDisplay: '12 มีนาคม 2026',
         readTime: '15 นาที',
-        views: 3960,
+        views: 3927,
         featured: false,
         tags: ['Collagen Wave', 'คอลลาเจน เวฟ', 'RF', 'Radio Frequency', 'ยกกระชับหน้า', 'กระตุ้นคอลลาเจน', 'ไม่เจ็บ', 'ผิวเด้ง', 'Thermage', 'อิลาสติน'],
         content: `
@@ -3239,7 +3239,7 @@ const ARTICLES_DATA = [
         date: '2025-01-25',
         dateDisplay: '25 มกราคม 2568',
         readTime: '12 นาที',
-        views: 3280,
+        views: 3312,
         featured: false,
         content: `
             <!-- ========================================== -->
